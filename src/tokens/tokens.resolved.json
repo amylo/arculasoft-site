@@ -1,7 +1,7 @@
 {
   "$meta": {
     "generatedBy": "design-tokens/build/export.mjs",
-    "generatedAt": "2026-07-04",
+    "generatedAt": "2026-11-19",
     "source": "tokens.tokens.json",
     "note": "Fully-resolved, language-neutral token values. Do not edit by hand — regenerate with `npm run export`."
   },
@@ -44,6 +44,7 @@
       "onIncomeContainer": "#00210E",
       "expense": "#C62828",
       "expenseText": "#B0261F",
+      "expenseTextOnContainer": "#B0261F",
       "onExpense": "#FFFFFF",
       "expenseContainer": "#FFDAD5",
       "onExpenseContainer": "#410001",
@@ -61,7 +62,25 @@
       "warningContainer": "#FFDDB0",
       "onWarningContainer": "#2C1600",
       "success": "#1B7F3B",
-      "info": "#2E6BB8"
+      "info": "#2E6BB8",
+      "brandAccent": "#FFCA28",
+      "onBrandAccent": "#16165C",
+      "gradientStart": "#4F46E5",
+      "gradientMid": "#463DD0",
+      "gradientEnd": "#362FB0",
+      "headerShadow": "#2A248399",
+      "coinShadow": "#B48C008C",
+      "cardShadowContact": "#14103C0F",
+      "cardShadowLift": "#14103C1A",
+      "dialogShadow": "#14103C61",
+      "backdrop": "#0F0C2D75",
+      "chartCat1": "#2E79FE",
+      "chartCat2": "#DE7317",
+      "chartCat3": "#9E016E",
+      "chartCat4": "#FE369B",
+      "chartCat5": "#149DBB",
+      "chartCat6": "#AC8B56",
+      "chartCat7": "#7F655E"
     },
     "dark": {
       "primary": "#C4C0F9",
@@ -101,6 +120,7 @@
       "onIncomeContainer": "#B7F0C4",
       "expense": "#FF897D",
       "expenseText": "#FF897D",
+      "expenseTextOnContainer": "#FFA59A",
       "onExpense": "#5C1410",
       "expenseContainer": "#7A2A24",
       "onExpenseContainer": "#FFDAD5",
@@ -118,25 +138,29 @@
       "warningContainer": "#5A3A00",
       "onWarningContainer": "#FFDDB0",
       "success": "#5FD98A",
-      "info": "#8FB6E8"
+      "info": "#8FB6E8",
+      "brandAccent": "#FFCA28",
+      "onBrandAccent": "#16165C",
+      "gradientStart": "#3A31C4",
+      "gradientMid": "#2E2795",
+      "gradientEnd": "#221C74",
+      "headerShadow": "#0000008C",
+      "coinShadow": "#0000008C",
+      "cardShadowContact": "#00000066",
+      "cardShadowLift": "#00000080",
+      "dialogShadow": "#000000A6",
+      "backdrop": "#00000099",
+      "chartCat1": "#398CE7",
+      "chartCat2": "#CA7600",
+      "chartCat3": "#A231A4",
+      "chartCat4": "#EF2D84",
+      "chartCat5": "#41867E",
+      "chartCat6": "#C6AC33",
+      "chartCat7": "#AB805C"
     },
-    "chart": {
-      "light": {
-        "cat1": "#2979FF",
-        "cat2": "#E86600",
-        "cat3": "#BA3FD1",
-        "cat4": "#F4478F",
-        "cat5": "#00A0B0",
-        "other": "#918F9A"
-      },
-      "dark": {
-        "cat1": "#4293E8",
-        "cat2": "#D07C0C",
-        "cat3": "#A03FBD",
-        "cat4": "#E85585",
-        "cat5": "#1CA3B8",
-        "other": "#77767A"
-      }
+    "fixed": {
+      "readoutSurface": "#302F36",
+      "onReadoutSurface": "#F3EFF7"
     }
   },
   "space": {
@@ -152,6 +176,7 @@
       "8": 40,
       "9": 48,
       "10": 64,
+      "11": 80,
       "px": 1,
       "half": 2
     },
@@ -175,105 +200,313 @@
       "sheetInset": 16,
       "sheetTopInset": 20,
       "navBarClearance": 8,
-      "screenBottomInset": 48,
-      "minTouchTarget": 48
+      "scrollEndGap": 48,
+      "minTouchTarget": 48,
+      "fabBottomInset": 80
     }
   },
   "font": {
-    "regular": "Lato_400Regular",
-    "bold": "Lato_700Bold"
+    "regular": "Inter_400Regular",
+    "medium": "Inter_500Medium",
+    "semibold": "Inter_600SemiBold",
+    "bold": "Inter_700Bold",
+    "display": "BricolageGrotesque_600SemiBold"
   },
   "type": {
     "scale": {
-      "displayLarge": {
-        "size": 48,
-        "lineHeight": 56,
-        "weight": 400,
-        "letterSpacing": -0.25
+      "small": {
+        "displayLarge": {
+          "size": 48,
+          "lineHeight": 56,
+          "weight": 400,
+          "letterSpacing": -0.25
+        },
+        "displayMedium": {
+          "size": 38,
+          "lineHeight": 44,
+          "weight": 400,
+          "letterSpacing": 0
+        },
+        "displaySmall": {
+          "size": 30,
+          "lineHeight": 36,
+          "weight": 400,
+          "letterSpacing": 0
+        },
+        "headlineLarge": {
+          "size": 28,
+          "lineHeight": 32,
+          "weight": 400,
+          "letterSpacing": 0
+        },
+        "headlineMedium": {
+          "size": 24,
+          "lineHeight": 28,
+          "weight": 400,
+          "letterSpacing": 0
+        },
+        "headlineSmall": {
+          "size": 20,
+          "lineHeight": 24,
+          "weight": 400,
+          "letterSpacing": 0
+        },
+        "titleLarge": {
+          "size": 18,
+          "lineHeight": 24,
+          "weight": 400,
+          "letterSpacing": 0
+        },
+        "titleMedium": {
+          "size": 14,
+          "lineHeight": 20,
+          "weight": 500,
+          "letterSpacing": 0.15
+        },
+        "titleSmall": {
+          "size": 12,
+          "lineHeight": 16,
+          "weight": 500,
+          "letterSpacing": 0.1
+        },
+        "bodyLarge": {
+          "size": 14,
+          "lineHeight": 20,
+          "weight": 400,
+          "letterSpacing": 0.5
+        },
+        "bodyMedium": {
+          "size": 12,
+          "lineHeight": 16,
+          "weight": 400,
+          "letterSpacing": 0.25
+        },
+        "bodySmall": {
+          "size": 11,
+          "lineHeight": 16,
+          "weight": 400,
+          "letterSpacing": 0.4
+        },
+        "labelLarge": {
+          "size": 12,
+          "lineHeight": 16,
+          "weight": 500,
+          "letterSpacing": 0.1
+        },
+        "labelMedium": {
+          "size": 11,
+          "lineHeight": 16,
+          "weight": 500,
+          "letterSpacing": 0.5
+        },
+        "labelSmall": {
+          "size": 10,
+          "lineHeight": 16,
+          "weight": 500,
+          "letterSpacing": 0.5
+        },
+        "axisTick": {
+          "size": 10,
+          "lineHeight": 16,
+          "weight": 500,
+          "letterSpacing": 0
+        }
       },
-      "displayMedium": {
-        "size": 38,
-        "lineHeight": 44,
-        "weight": 400,
-        "letterSpacing": 0
+      "medium": {
+        "displayLarge": {
+          "size": 57,
+          "lineHeight": 64,
+          "weight": 400,
+          "letterSpacing": -0.25
+        },
+        "displayMedium": {
+          "size": 45,
+          "lineHeight": 52,
+          "weight": 400,
+          "letterSpacing": 0
+        },
+        "displaySmall": {
+          "size": 36,
+          "lineHeight": 44,
+          "weight": 400,
+          "letterSpacing": 0
+        },
+        "headlineLarge": {
+          "size": 32,
+          "lineHeight": 40,
+          "weight": 400,
+          "letterSpacing": 0
+        },
+        "headlineMedium": {
+          "size": 28,
+          "lineHeight": 36,
+          "weight": 400,
+          "letterSpacing": 0
+        },
+        "headlineSmall": {
+          "size": 24,
+          "lineHeight": 32,
+          "weight": 400,
+          "letterSpacing": 0
+        },
+        "titleLarge": {
+          "size": 22,
+          "lineHeight": 28,
+          "weight": 400,
+          "letterSpacing": 0
+        },
+        "titleMedium": {
+          "size": 16,
+          "lineHeight": 24,
+          "weight": 500,
+          "letterSpacing": 0.15
+        },
+        "titleSmall": {
+          "size": 14,
+          "lineHeight": 20,
+          "weight": 500,
+          "letterSpacing": 0.1
+        },
+        "bodyLarge": {
+          "size": 16,
+          "lineHeight": 24,
+          "weight": 400,
+          "letterSpacing": 0.5
+        },
+        "bodyMedium": {
+          "size": 14,
+          "lineHeight": 20,
+          "weight": 400,
+          "letterSpacing": 0.25
+        },
+        "bodySmall": {
+          "size": 12,
+          "lineHeight": 16,
+          "weight": 400,
+          "letterSpacing": 0.4
+        },
+        "labelLarge": {
+          "size": 14,
+          "lineHeight": 20,
+          "weight": 500,
+          "letterSpacing": 0.1
+        },
+        "labelMedium": {
+          "size": 12,
+          "lineHeight": 16,
+          "weight": 500,
+          "letterSpacing": 0.5
+        },
+        "labelSmall": {
+          "size": 11,
+          "lineHeight": 16,
+          "weight": 500,
+          "letterSpacing": 0.5
+        },
+        "axisTick": {
+          "size": 10,
+          "lineHeight": 16,
+          "weight": 500,
+          "letterSpacing": 0
+        }
       },
-      "displaySmall": {
-        "size": 30,
-        "lineHeight": 36,
-        "weight": 400,
-        "letterSpacing": 0
-      },
-      "headlineLarge": {
-        "size": 28,
-        "lineHeight": 32,
-        "weight": 400,
-        "letterSpacing": 0
-      },
-      "headlineMedium": {
-        "size": 24,
-        "lineHeight": 28,
-        "weight": 400,
-        "letterSpacing": 0
-      },
-      "headlineSmall": {
-        "size": 20,
-        "lineHeight": 24,
-        "weight": 400,
-        "letterSpacing": 0
-      },
-      "titleLarge": {
-        "size": 18,
-        "lineHeight": 24,
-        "weight": 400,
-        "letterSpacing": 0
-      },
-      "titleMedium": {
-        "size": 14,
-        "lineHeight": 20,
-        "weight": 500,
-        "letterSpacing": 0.15
-      },
-      "titleSmall": {
-        "size": 12,
-        "lineHeight": 16,
-        "weight": 500,
-        "letterSpacing": 0.1
-      },
-      "bodyLarge": {
-        "size": 14,
-        "lineHeight": 20,
-        "weight": 400,
-        "letterSpacing": 0.5
-      },
-      "bodyMedium": {
-        "size": 12,
-        "lineHeight": 16,
-        "weight": 400,
-        "letterSpacing": 0.25
-      },
-      "bodySmall": {
-        "size": 11,
-        "lineHeight": 16,
-        "weight": 400,
-        "letterSpacing": 0.4
-      },
-      "labelLarge": {
-        "size": 12,
-        "lineHeight": 16,
-        "weight": 500,
-        "letterSpacing": 0.1
-      },
-      "labelMedium": {
-        "size": 11,
-        "lineHeight": 16,
-        "weight": 500,
-        "letterSpacing": 0.5
-      },
-      "labelSmall": {
-        "size": 10,
-        "lineHeight": 16,
-        "weight": 500,
-        "letterSpacing": 0.5
+      "large": {
+        "displayLarge": {
+          "size": 65,
+          "lineHeight": 72,
+          "weight": 400,
+          "letterSpacing": -0.25
+        },
+        "displayMedium": {
+          "size": 51,
+          "lineHeight": 60,
+          "weight": 400,
+          "letterSpacing": 0
+        },
+        "displaySmall": {
+          "size": 41,
+          "lineHeight": 48,
+          "weight": 400,
+          "letterSpacing": 0
+        },
+        "headlineLarge": {
+          "size": 37,
+          "lineHeight": 44,
+          "weight": 400,
+          "letterSpacing": 0
+        },
+        "headlineMedium": {
+          "size": 32,
+          "lineHeight": 40,
+          "weight": 400,
+          "letterSpacing": 0
+        },
+        "headlineSmall": {
+          "size": 27,
+          "lineHeight": 36,
+          "weight": 400,
+          "letterSpacing": 0
+        },
+        "titleLarge": {
+          "size": 25,
+          "lineHeight": 32,
+          "weight": 400,
+          "letterSpacing": 0
+        },
+        "titleMedium": {
+          "size": 18,
+          "lineHeight": 28,
+          "weight": 500,
+          "letterSpacing": 0.15
+        },
+        "titleSmall": {
+          "size": 16,
+          "lineHeight": 24,
+          "weight": 500,
+          "letterSpacing": 0.1
+        },
+        "bodyLarge": {
+          "size": 18,
+          "lineHeight": 28,
+          "weight": 400,
+          "letterSpacing": 0.5
+        },
+        "bodyMedium": {
+          "size": 16,
+          "lineHeight": 24,
+          "weight": 400,
+          "letterSpacing": 0.25
+        },
+        "bodySmall": {
+          "size": 14,
+          "lineHeight": 20,
+          "weight": 400,
+          "letterSpacing": 0.4
+        },
+        "labelLarge": {
+          "size": 16,
+          "lineHeight": 24,
+          "weight": 500,
+          "letterSpacing": 0.1
+        },
+        "labelMedium": {
+          "size": 14,
+          "lineHeight": 20,
+          "weight": 500,
+          "letterSpacing": 0.5
+        },
+        "labelSmall": {
+          "size": 13,
+          "lineHeight": 20,
+          "weight": 500,
+          "letterSpacing": 0.5
+        },
+        "axisTick": {
+          "size": 11,
+          "lineHeight": 16,
+          "weight": 500,
+          "letterSpacing": 0
+        }
       }
     },
     "alias": {
@@ -291,6 +524,18 @@
       },
       "amountLarge": {
         "role": "titleLarge",
+        "tabular": true
+      },
+      "amountSmall": {
+        "role": "bodySmall",
+        "tabular": true
+      },
+      "amountMuted": {
+        "role": "bodyMedium",
+        "tabular": true
+      },
+      "receiptAmount": {
+        "role": "displaySmall",
         "tabular": true
       },
       "screenTitle": {
@@ -325,7 +570,7 @@
         "role": "labelMedium"
       },
       "emptyStateTitle": {
-        "role": "headlineSmall"
+        "role": "titleMedium"
       },
       "emptyStateBody": {
         "role": "bodyMedium"
@@ -339,6 +584,10 @@
       "emphasis": {
         "role": "bodyLarge",
         "weight": "bold"
+      },
+      "axisTick": {
+        "role": "axisTick",
+        "tabular": true
       }
     }
   },
@@ -484,12 +733,29 @@
   },
   "icon": {
     "size": {
+      "micro": 12,
+      "mini": 14,
       "tiny": 16,
       "inline": 18,
       "small": 20,
       "standard": 24,
       "large": 40
     }
+  },
+  "size": {
+    "codeTile": {
+      "minWidth": 46,
+      "minHeight": 34
+    },
+    "unavailableAmount": {
+      "maxWidth": 96
+    },
+    "currencyValueSlot": {
+      "maxWidth": 120
+    }
+  },
+  "radius": {
+    "pill": 999
   },
   "state": {
     "layerOpacity": {
@@ -501,6 +767,9 @@
     "disabledOpacity": {
       "content": 0.38,
       "container": 0.12
+    },
+    "indicatorOpacity": {
+      "scroll": 0.6
     },
     "focusRing": {
       "color": "#4F46E5",

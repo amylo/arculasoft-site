@@ -30,6 +30,49 @@ the generator refuses to write. Prose above the first `##` (this preamble) is ig
 
 ## Unreleased
 
+## 0.13.0 — 2026-12-09
+
+- New: More screens now use the coloured header, and a transaction's details have a ⋮ menu with Duplicate and Delete.
+- New: Home says which month has no transactions yet, instead of just "No transactions yet".
+- New: Home's month arrows stay in place as you move between months.
+- New: Month names on Home follow your language and region.
+- New: Changing the description when you edit or duplicate a transaction now picks a matching category.
+- New: When you edit a transaction, its original description is always offered as a suggestion.
+- Fixed: Home's chart no longer shows a category whose total is zero.
+- Fixed: Picking a different description suggestion now replaces a category that was filled in for you.
+- Fixed: A filter you turn on yourself on Transactions no longer switches off when an automatic one is cleared.
+- Fixed: After the app closes unexpectedly during a backup, it no longer mistakes its own backup for one that was already there.
+- Fixed: Screens opened from a link, or after connecting a cloud account, now go back to the right place.
+- Fixed: Duplicate and Record repayment now work on a transaction opened from a link.
+- Fixed: With a screen reader, opening a menu moves to its first item, and menu items are read correctly.
+- Fixed: With a screen reader, closing a menu or dialog returns you to the button that opened it.
+
+## 0.12.0 — 2026-12-01
+
+- New: A Net Worth section where no amount can be shown now says so.
+- Fixed: After a restore, transactions with a missing category, account or payment method show as Uncategorized or blank, and editing them no longer erases the original.
+- Fixed: After a restore, category setup warns you about a name you already have instead of quietly skipping it.
+- Fixed: On the Home chart, a single category that makes up 100% shows its icon in the centre.
+- Fixed: Net Worth draws its chart for a section whose total is zero.
+- Fixed: Net Worth closes a section's detail view when that type has no account left to show.
+- Fixed: Screen readers now announce when Net Worth closes a detail view after your data changes.
+- Fixed: Pressing Enter on a hardware keyboard keeps you in the field you were typing in.
+- Fixed: The header no longer stops halfway after a quick swipe between pages.
+
+## 0.11.0 — 2026-11-25
+
+- New: The Net Worth header shrinks as you scroll, and the summary card shows its year.
+- New: Net Worth skips the chart for a section with only one account type.
+- New: Save and Cancel on the transaction form stay above the keyboard.
+- New: You can undo a category you just set by hand.
+- New: You can choose None when setting up categories.
+- New: Currency settings use the same, clearer words everywhere.
+- New: Long screen titles wrap or shrink instead of being cut off.
+- Fixed: Importing a CSV file now reads the date order correctly.
+- Fixed: Net Worth no longer goes blank after you archive the last account on a page.
+- Fixed: Net Worth and Home no longer show empty space after a list gets shorter.
+- Fixed: The Net Worth header no longer stays half-shrunk after you add an account.
+
 ## 0.10.1 — 2026-11-17
 
 - New: Dates you enter can't be in the future; calendars stop at today.
