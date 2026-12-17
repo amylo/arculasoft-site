@@ -1,12 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProductNav from '../../components/ProductNav.astro';
+import { arcula } from '../../lib/site';
 import { parseReleaseNotes, formatDate } from '../../lib/releaseNotes';
 
 const releases = parseReleaseNotes();
 ---
 
-<Base title="Arcula release notes" description="What's new and fixed in each version of Arcula.">
+<Base product={arcula} title="Arcula release notes" description="What's new and fixed in each version of Arcula.">
   <ProductNav slot="subnav" />
   <div class="prose">
     <h1>Arcula release notes</h1>
@@ -33,7 +34,7 @@ const releases = parseReleaseNotes();
   h2 time {
     font-weight: 400;
     font-size: 1rem;
-    color: var(--color-on-surface-variant);
+    color: var(--ink-muted);
     margin-left: var(--space-2);
   }
   ul {

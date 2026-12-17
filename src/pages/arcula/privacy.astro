@@ -1,16 +1,24 @@
 ---
+// Arcula's privacy policy, copied verbatim from the app repo's
+// docs/legal/privacy-policy.md (`npm run sync`). This URL is the one to give app
+// stores, so keep it stable. /privacy/ redirects here (astro.config.mjs).
+import { getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ProductNav from '../../components/ProductNav.astro';
-import PrivacyPolicy from '../../components/PrivacyPolicy.astro';
+import { arcula } from '../../lib/site';
 
-// Same policy as /privacy/, which stays the canonical URL (app stores link to it).
+const entry = await getEntry('legal', 'privacy-policy');
+if (!entry) throw new Error('Missing src/content/legal/privacy-policy.md. Run `npm run sync`.');
+const { Content } = await render(entry);
 ---
 
 <Base
+  product={arcula}
   title="Arcula privacy policy"
   description="How Arcula handles your information: it stays on your device."
-  canonicalPath="/privacy/"
 >
   <ProductNav slot="subnav" />
-  <PrivacyPolicy />
+  <article class="prose">
+    <Content />
+  </article>
 </Base>

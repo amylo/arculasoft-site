@@ -13,8 +13,7 @@ const files = [
   ['RELEASE_NOTES.md', 'src/content/release-notes.md'],
   ['design-tokens/dist/tokens.resolved.json', 'src/tokens/tokens.resolved.json'],
   ['assets/brand/arcula-logo.svg', 'src/assets/arcula-logo.svg'],
-  ['assets/brand/arcula-logo.svg', 'public/favicon.svg'],
-  ['assets/icon.png', 'public/apple-touch-icon.png'],
+  ['assets/icon.png', 'public/arcula-icon.png'],
 ];
 
 for (const [from, to] of files) {

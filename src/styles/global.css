@@ -1,15 +1,7 @@
 @import '@fontsource/lato/400.css';
 @import '@fontsource/lato/700.css';
 
-/* Site-only brand values not in the app token set (from the logo / DESIGN.md). */
-:root {
-  --brand-gold: #ffca28;
-  --brand-gradient: linear-gradient(135deg, #4f46e5 0%, #463dd0 50%, #362fb0 100%);
-  --content-width: 1080px;
-  --prose-width: 720px;
-  --radius-card: 20px;
-  --font-sans: 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
-}
+/* Colors, radii and page widths come from brand.css; spacing and motion from tokens.css. */
 
 *,
 *::before,
@@ -23,11 +15,11 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--font-sans);
-  font-size: 17px;
-  line-height: 1.6;
-  color: var(--color-on-background);
-  background: var(--color-background);
+  font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--surface);
 }
 
 img,
@@ -37,13 +29,18 @@ svg {
 }
 
 a {
-  color: var(--color-primary);
+  color: var(--link);
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
 :focus-visible {
-  outline: var(--focus-ring-width) solid var(--focus-ring-color);
-  outline-offset: var(--focus-ring-offset);
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
   border-radius: 4px;
 }
 
@@ -57,29 +54,65 @@ h3 {
 
 .container {
   width: 100%;
-  max-width: var(--content-width);
+  max-width: calc(var(--content-max) + 2 * var(--page-margin));
   margin-inline: auto;
-  padding-inline: var(--space-screen-edge);
+  padding-inline: var(--page-margin);
+}
+
+/* Page sections alternate between the page surface and the warm band. */
+.section {
+  padding-block: var(--section-gap);
+}
+
+.section-band {
+  background: var(--surface-band);
+  border-block: 1px solid var(--line-band);
+}
+
+.section-title {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 36px;
+  letter-spacing: normal;
+  color: var(--heading-accent);
+}
+
+.display {
+  max-width: 760px;
+  margin: 0;
+  font-size: clamp(2.25rem, 8vw, 3rem);
+  line-height: calc(56 / 48);
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 34em;
+  margin: var(--space-6) 0 0;
+  font-size: 1.125rem;
+  line-height: 28px;
+  color: var(--ink-muted);
+  text-wrap: pretty;
 }
 
 .prose {
-  max-width: var(--prose-width);
+  max-width: calc(var(--prose-max) + 2 * var(--page-margin));
   margin-inline: auto;
-  padding: var(--space-9) var(--space-screen-edge) var(--space-10);
+  padding: var(--space-9) var(--page-margin) var(--space-10);
 }
 
 .prose h1 {
-  font-size: clamp(2rem, 5vw, 2.6rem);
+  font-size: 2.25rem;
 }
 
 .prose h2 {
   margin-top: var(--space-8);
   font-size: 1.4rem;
+  color: var(--heading-accent);
 }
 
 .prose hr {
   border: 0;
-  border-top: 1px solid var(--color-outline-variant);
+  border-top: 1px solid var(--line);
   margin-block: var(--space-7);
 }
 
@@ -96,7 +129,7 @@ h3 {
 
 .prose th,
 .prose td {
-  border: 1px solid var(--color-outline-variant);
+  border: 1px solid var(--line);
   padding: var(--space-2) var(--space-3);
   text-align: left;
 }
@@ -104,31 +137,49 @@ h3 {
 .button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-2);
-  min-height: var(--space-min-touch-target);
+  min-height: var(--target-min);
   padding: 0 var(--space-6);
-  border-radius: 999px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  line-height: 20px;
   font-weight: 700;
+  letter-spacing: 0.02em;
   text-decoration: none;
   transition: background-color var(--motion-duration-quick) var(--motion-easing-standard);
 }
 
+.button:focus-visible {
+  border-radius: var(--radius-md);
+}
+
 .button-primary {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--brand-red);
+  color: var(--on-brand);
 }
 
-.button-primary:hover {
-  background: var(--color-on-primary-container);
+a.button-primary:hover {
+  background: var(--brand-red-hover);
 }
 
-.button-on-dark {
-  background: var(--brand-gold);
-  color: #16165c;
+.button-secondary {
+  color: var(--ink);
+  border-color: var(--line-strong);
 }
 
-.button-on-dark:hover {
-  background: #ffd75e;
+.button-secondary:hover {
+  background: var(--surface-raised);
+}
+
+.button-quiet {
+  padding-inline: var(--space-3);
+  color: var(--link);
+}
+
+.button-quiet:hover {
+  text-decoration: underline;
 }
 
 .button[aria-disabled='true'] {

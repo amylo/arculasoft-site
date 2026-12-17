@@ -1,6 +1,6 @@
 # ArculaSoft website
 
-Company site for ArculaSoft, served at https://arculasoft.com via GitHub Pages. Products live under their own path; the Arcula app is at `/arcula/`. Built with [Astro](https://astro.build).
+Company site for ArculaSoft, served at https://arculasoft.com via GitHub Pages. Apps live under their own path; the Arcula app is at `/arcula/`. Built with [Astro](https://astro.build).
 
 ```bash
 npm install

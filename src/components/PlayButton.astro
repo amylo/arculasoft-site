@@ -3,10 +3,9 @@ import type { Product } from '../lib/site';
 
 interface Props {
   product: Product;
-  variant?: 'primary' | 'on-dark';
 }
-const { product, variant = 'primary' } = Astro.props;
-const cls = `button button-${variant}`;
+const { product } = Astro.props;
+const cls = 'button button-primary';
 ---
 
 {

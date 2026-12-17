@@ -1,37 +1,40 @@
 ---
 import Base from '../layouts/Base.astro';
 import ArculaLogo from '../components/ArculaLogo.astro';
+import PlayButton from '../components/PlayButton.astro';
 import { company, products } from '../lib/site';
 ---
 
 <Base>
-  <section class="hero">
+  <section class="section">
     <div class="container">
-      <h1>{company.tagline}</h1>
-      {company.about.map((p) => <p>{p}</p>)}
+      <h1 class="display">{company.tagline}</h1>
+      <p class="lede">{company.description}</p>
+      <div class="actions hero-actions">
+        <a class="button button-primary" href="#apps">See our apps</a>
+        <a class="button button-secondary" href="#about">About {company.name}</a>
+      </div>
     </div>
   </section>
 
-  <section id="products" class="products" aria-labelledby="products-heading">
+  <section id="apps" class="section section-band" aria-labelledby="apps-heading">
     <div class="container">
-      <h2 id="products-heading">Products</h2>
+      <h2 id="apps-heading" class="section-title">Apps</h2>
       <ul class="grid">
         {
           products.map((p) => (
-            <li>
-              <a class="card" href={p.path}>
-                <ArculaLogo size={64} />
-                <div>
-                  <p class="category">{p.category}</p>
-                  <h3>{p.name}</h3>
-                  <p class="tagline">{p.tagline}</p>
-                  <p class="description">{p.description}</p>
-                  <p class="meta">
-                    <span>{p.platforms}</span>
-                    <span class="more">Learn more →</span>
-                  </p>
+            <li class="card">
+              <ArculaLogo size={72} />
+              <div class="card-body">
+                <h3>{p.name}</h3>
+                <p>{p.summary}</p>
+                <div class="actions">
+                  <PlayButton product={p} />
+                  <a class="button button-quiet" href={p.path}>
+                    About {p.name}
+                  </a>
                 </div>
-              </a>
+              </div>
             </li>
           ))
         }
@@ -39,109 +42,61 @@ import { company, products } from '../lib/site';
     </div>
   </section>
 
-  <section class="contact" aria-labelledby="contact-heading">
+  <section id="about" class="section" aria-labelledby="about-heading">
     <div class="container">
-      <h2 id="contact-heading">Contact</h2>
-      <p>
-        Questions or feedback? <a href="/contact/">Send a message</a>.
-      </p>
+      <h2 id="about-heading" class="section-title">About {company.name}</h2>
+      <p class="about">{company.about}</p>
     </div>
   </section>
 </Base>
 
 <style>
-  .hero {
-    padding-block: var(--space-10);
+  .about {
+    max-width: 36em;
+    margin: var(--space-6) 0 0;
+    font-size: 1.125rem;
+    line-height: 28px;
+    text-wrap: pretty;
   }
-  .hero h1 {
-    font-size: clamp(2.2rem, 6vw, 3.4rem);
-    max-width: 16em;
-    margin: 0 0 var(--space-6);
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
   }
-  .hero p {
-    font-size: 1.15rem;
-    color: var(--color-on-surface-variant);
-    max-width: 42em;
-    margin: 0 0 var(--space-4);
+  .hero-actions {
+    margin-top: var(--space-7);
   }
 
-  section h2 {
-    font-size: clamp(1.7rem, 4vw, 2.3rem);
-    margin: 0 0 var(--space-6);
-  }
-  .products {
-    padding-block: var(--space-10);
-    background: var(--color-surface-container-low);
-  }
   .grid {
-    list-style: none;
-    margin: 0;
-    padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
-    gap: var(--space-5);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 560px));
+    gap: var(--space-7);
+    list-style: none;
+    margin: var(--space-7) 0 0;
+    padding: 0;
   }
   .card {
     display: flex;
-    gap: var(--space-5);
-    height: 100%;
-    background: var(--color-surface-container-lowest);
-    border: 1px solid var(--color-outline-variant);
-    border-radius: var(--radius-card);
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-6);
     padding: var(--space-6);
-    color: var(--color-on-surface);
-    text-decoration: none;
-    transition: border-color var(--motion-duration-quick) var(--motion-easing-standard);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
   }
-  .card:hover {
-    border-color: var(--color-primary);
-  }
-  .card p {
-    margin: 0;
-  }
-  .category {
-    font-size: 0.8rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--color-primary);
+  .card-body {
+    flex: 1 1 240px;
+    min-width: 0;
   }
   .card h3 {
-    margin: var(--space-1) 0;
-    font-size: 1.4rem;
-  }
-  .tagline {
-    font-weight: 700;
-  }
-  .description {
-    color: var(--color-on-surface-variant);
-    margin-top: var(--space-2) !important;
-  }
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--space-3);
-    margin-top: var(--space-4) !important;
-    font-size: 0.9rem;
-    color: var(--color-on-surface-variant);
-  }
-  .more {
-    font-weight: 700;
-    color: var(--color-primary);
-  }
-
-  .contact {
-    padding-block: var(--space-9);
-  }
-  .contact p {
     margin: 0;
+    font-size: 1.25rem;
+    line-height: 28px;
+    letter-spacing: normal;
   }
-
-  @media (max-width: 480px) {
-    .card {
-      flex-direction: column;
-      gap: var(--space-4);
-    }
+  .card p {
+    margin: var(--space-1) 0 var(--space-4);
+    color: var(--ink-muted);
   }
 </style>

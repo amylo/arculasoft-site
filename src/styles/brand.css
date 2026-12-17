@@ -1,0 +1,57 @@
+/* ArculaSoft company brand, from the ArculaSoft design system's tokens.json.
+   Used on every page, product pages included: a product's own colors appear only
+   in its logo and small accents. Spacing comes from the app's `--space-*` scale, whose step numbers differ from the
+   design system's; match on pixel value, not on name. */
+:root {
+  /* Same in both themes. */
+  --brand-red: #a92931;
+  --brand-red-deep: #7a1d24;
+  --on-brand: #ffffff;
+  --brand-maroon: #4f1214;
+  --brand-maroon-hover: #6b2a2e;
+  --on-maroon: #f5f6f7;
+  --on-maroon-muted: #d9b3b5;
+
+  --surface: #ffffff;
+  --surface-raised: #f5f6f7;
+  --surface-band: #ece9e6;
+  --ink: #14161a;
+  --ink-muted: #5b6068;
+  --line: #e1e4e8;
+  --line-strong: #7d838c;
+  --line-band: #dad6d2;
+  --brand-red-hover: #8e2229;
+  --link: #a92931;
+  --heading-accent: var(--brand-red-deep);
+
+  --radius-md: 8px;
+  --content-max: 1120px;
+  --prose-max: 688px;
+  --header-height: 72px;
+  --target-min: 44px;
+  --page-margin: 48px;
+  --section-gap: 96px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #0e1012;
+    --surface-raised: #181b1f;
+    --surface-band: #1b1b1a;
+    --ink: #f5f6f7;
+    --ink-muted: #a4a9b0;
+    --line: #2b2f35;
+    --line-strong: #6b717a;
+    --line-band: #2d2c2b;
+    --brand-red-hover: #be3a42;
+    --link: #f0868d;
+    --heading-accent: #f0868d;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --page-margin: 24px;
+    --section-gap: 64px;
+  }
+}

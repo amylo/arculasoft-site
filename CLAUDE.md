@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Company website for **ArculaSoft**, with a Products section. The only product so far is **Arcula**, an offline-first personal finance app (React Native + Expo, Android first), whose pages live under `/arcula/`. The app lives in a separate repo, by default at `../personal-finance-management`. This site is static Astro, deployed to GitHub Pages at the custom domain **arculasoft.com**.
+Company website for **ArculaSoft**, with an Apps section. The only product so far is **Arcula**, an offline-first personal finance app (React Native + Expo, Android first), whose pages live under `/arcula/`. The app lives in a separate repo, by default at `../personal-finance-management`. This site is static Astro, deployed to GitHub Pages at the custom domain **arculasoft.com**.
 
 ## Commands
 
@@ -28,27 +28,30 @@ The site keeps **committed copies** of app-repo files so it builds without the a
 | `docs/legal/privacy-policy.md` | `src/content/legal/privacy-policy.md` |
 | `RELEASE_NOTES.md` | `src/content/release-notes.md` |
 | `design-tokens/dist/tokens.resolved.json` | `src/tokens/tokens.resolved.json` |
-| `assets/brand/arcula-logo.svg` | `src/assets/arcula-logo.svg`, `public/favicon.svg` |
-| `assets/icon.png` | `public/apple-touch-icon.png` |
+| `assets/brand/arcula-logo.svg` | `src/assets/arcula-logo.svg` |
+| `assets/icon.png` | `public/arcula-icon.png` (link-preview image on Arcula's pages) |
 
 Don't edit these copies by hand. Change them in the app repo, then run `npm run sync`.
 
-- **Privacy policy**: rendered by `src/components/PrivacyPolicy.astro` from the `legal` content collection (`src/content.config.ts`, glob loader, no frontmatter; the H1 is the heading). It is served at `/privacy/` and at `/arcula/privacy/`. `/privacy/` is the one app stores point to, so keep it stable; it is the canonical URL and `/arcula/privacy/` sets its canonical link to it.
+- **Privacy policy**: rendered by `src/pages/arcula/privacy.astro` from the `legal` content collection (`src/content.config.ts`, glob loader, no frontmatter; the H1 is the heading). `/arcula/privacy/` is the URL for app stores, so keep it stable. `/privacy/` redirects to it. The policy covers the app only, so the company footer doesn't link to it.
 - **Release notes**: `src/lib/releaseNotes.ts` parses the raw Markdown (imported with `?raw`). It relies on the app repo's enforced format: `## X.Y.Z — YYYY-MM-DD` headings and `- New:` / `- Fixed:` bullets. The preamble and `## Unreleased` are skipped. It feeds `/arcula/release-notes/` and the "What's new" section on the Arcula page.
 
 ## Styling and design tokens
 
 - `scripts/tokens-to-css.mjs` turns `tokens.resolved.json` into CSS custom properties in `src/styles/tokens.css`. That file is **generated and gitignored**. It holds light colors on `:root`, dark colors under `prefers-color-scheme: dark`, plus space, type, motion, icon and state values. Names are kebab-cased token paths, e.g. `--color-primary-container`, `--space-screen-edge`, `--type-title-large-size`.
-- `src/styles/global.css` holds site-wide styles and the few site-only brand values that aren't in the app token set (`--brand-gold`, `--brand-gradient`). The font is Lato via `@fontsource/lato`, matching the app tokens.
-- Use token variables rather than hard-coded colors so the site follows the app's palette and dark mode. Component styles are scoped `<style>` blocks in `.astro` files. There's no CSS framework.
+- `src/styles/brand.css` holds the ArculaSoft company brand (`--brand-red`, `--brand-maroon`, `--surface`, `--ink`, `--link`, …, light and dark), copied by hand from the ArculaSoft design system: https://claude.ai/artifact/2ozW1PpMn5NCFfyHdfuBpB. Its `space-N` steps are numbered differently from the app's `--space-N`, so match spacing by pixel value.
+- `src/styles/global.css` holds site-wide and shared section/button styles. The font is Lato via `@fontsource/lato`.
+- One palette: product pages use the company brand variables too, so they sit well between the maroon header and footer. A product's own colors appear only in its logo, screenshots and small accents (e.g. the release notes "New" tag, from the app's `--color-*` tokens).
+- Use brand or token variables rather than hard-coded colors so pages follow their palette and dark mode. Component styles are scoped `<style>` blocks in `.astro` files. There's no CSS framework.
 
 ## Structure
 
-- `src/layouts/Base.astro`: page shell (meta/OG tags, canonical URL, header, footer). Every page wraps in it. Titles end in "· ArculaSoft". The `subnav` slot sits under the header; `canonicalPath` overrides the canonical URL.
-- `src/lib/site.ts`: `company` (name, tagline, about blurb, `contactFormUrl`) and `products` (one entry per product: name, path, tagline, description, `playStoreUrl`). The home page's Products section is built from `products`. While a product's `playStoreUrl` is `null`, `PlayButton` shows "Coming soon to Google Play". Set it once the listing is live.
-- Company pages: `index` (tagline, about blurb, Products, contact), `contact`, `404`.
-- Contact: there is deliberately no email address on the site. Every "Contact" link goes to `/contact/`, which embeds a Google Form in an iframe from `company.contactFormUrl` (the form's `viewform?embedded=true` URL; while `null` the page says the form is coming soon). Don't add `mailto:` links. The header is a text wordmark until ArculaSoft has its own logo; the favicon and OG image are still the Arcula icon.
-- Arcula pages: `arcula/index` (product landing), `arcula/release-notes`, `arcula/privacy`, plus `privacy` at the root. They put `ProductNav.astro` in the `subnav` slot. `/release-notes/` redirects to `/arcula/release-notes/` (`redirects` in `astro.config.mjs`).
+- `src/layouts/Base.astro`: page shell (meta/OG tags, canonical URL, header, footer). Every page wraps in it. Titles end in "· ArculaSoft". The `subnav` slot sits under the header; `product` selects the product's link-preview image.
+- `src/lib/site.ts`: `company` (name, tagline, about blurb, `contactFormUrl`) and `products` (one entry per product: name, path, tagline, summary, description, `playStoreUrl`, `ogImage`). The home page's Apps section is built from `products`. While a product's `playStoreUrl` is `null`, `PlayButton` shows "Coming soon to Google Play". Set it once the listing is live.
+- Company pages: `index` (tagline, Apps, About), `contact`, `404`.
+- Contact: there is deliberately no email address on the site. Every "Contact" link goes to `/contact/`, which embeds a Google Form in an iframe from `company.contactFormUrl` (the form's `viewform?embedded=true` URL; while `null` the page says the form is coming soon). Don't add `mailto:` links.
+- Logo: the header and footer use the wordmark (`src/assets/arculasoft-wordmark-on-dark.svg`); never type the name in a font as a logo or put the red tile beside the wordmark. `public/favicon.svg` (pixel-fitted symbol), `public/apple-touch-icon.png` and `public/og-image.png` (maroon wordmark) are ArculaSoft's and aren't touched by `npm run sync`.
+- Arcula pages: `arcula/index` (product landing), `arcula/release-notes`, `arcula/privacy`. They put `ProductNav.astro` in the `subnav` slot. `/release-notes/` and `/privacy/` redirect to their `/arcula/` pages (`redirects` in `astro.config.mjs`).
 
 ## Deployment
 

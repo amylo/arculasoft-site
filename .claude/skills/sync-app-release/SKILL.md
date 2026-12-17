@@ -50,7 +50,7 @@ real changes. Discard the line-ending-only ones with `git checkout -- <file>` so
 end up in the commit. Review every real change:
 
 - `src/content/release-notes.md`: expected.
-- `src/content/legal/privacy-policy.md`: served at `/privacy/` (what app stores point at) and `/arcula/privacy/`. Read
+- `src/content/legal/privacy-policy.md`: served at `/arcula/privacy/` (the URL for app stores). Read
   the diff and call out the change to the user in the summary.
 - tokens / logo / icon: note visual changes; check the dev server or build if they're large.
 

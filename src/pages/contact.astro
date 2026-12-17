@@ -17,6 +17,9 @@ const directUrl = formUrl?.replace(/[?&]embedded=true/, '');
           <p>
             Questions, feedback or bug reports are welcome. Send a message with the form below.
           </p>
+          <p class="note">
+            Your message is sent through Google Forms. Your name and email are used only to reply to you.
+          </p>
           <div class="form-frame">
             <iframe src={formUrl} title={`Contact ${company.name}`} loading="lazy">
               Loading…
@@ -36,8 +39,8 @@ const directUrl = formUrl?.replace(/[?&]embedded=true/, '');
 <style>
   .form-frame {
     margin-block: var(--space-6);
-    border: 1px solid var(--color-outline-variant);
-    border-radius: 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
     overflow: hidden;
     /* Google Forms renders on white in both themes. */
     background: #fff;
@@ -54,8 +57,9 @@ const directUrl = formUrl?.replace(/[?&]embedded=true/, '');
       height: 1100px;
     }
   }
+  .note,
   .fallback {
-    color: var(--color-on-surface-variant);
+    color: var(--ink-muted);
     font-size: 0.9rem;
   }
 </style>

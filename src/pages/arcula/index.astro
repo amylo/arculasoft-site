@@ -55,18 +55,18 @@ const features = [
 ];
 ---
 
-<Base title={`${arcula.name}: ${arcula.tagline}`} description={arcula.description}>
+<Base product={arcula} title={`${arcula.name}: ${arcula.tagline}`} description={arcula.description}>
   <ProductNav slot="subnav" />
-  <section class="hero">
+  <section class="section">
     <div class="container hero-inner">
       <div class="hero-copy">
-        <h1>{arcula.tagline}</h1>
+        <h1 class="display">{arcula.tagline}</h1>
         <p class="lede">
           {arcula.name} is a personal finance app that works fully offline. No account, no server, no bank
           logins. Just an accurate, private record of what you spend and what you’re worth.
         </p>
         <div class="cta">
-          <PlayButton product={arcula} variant="on-dark" />
+          <PlayButton product={arcula} />
           <span class="platform">{arcula.platforms}</span>
         </div>
       </div>
@@ -76,16 +76,16 @@ const features = [
     </div>
   </section>
 
-  <section class="pillars" aria-labelledby="privacy-heading">
+  <section class="section section-band" aria-labelledby="privacy-heading">
     <div class="container">
-      <h2 id="privacy-heading">Private by design, not by promise</h2>
-      <p class="section-lede">
+      <h2 id="privacy-heading" class="section-title">Private by design, not by promise</h2>
+      <p class="lede">
         Arcula can’t leak your data because it never has it. That’s how the app is built, not just a policy.
       </p>
-      <ul class="grid">
+      <ul class="grid grid-pairs">
         {
           pillars.map((p) => (
-            <li class="card card-tinted">
+            <li class="card">
               <h3>{p.title}</h3>
               <p>{p.body}</p>
             </li>
@@ -95,9 +95,9 @@ const features = [
     </div>
   </section>
 
-  <section id="features" class="features" aria-labelledby="features-heading">
+  <section id="features" class="section" aria-labelledby="features-heading">
     <div class="container">
-      <h2 id="features-heading">Built for people who track carefully</h2>
+      <h2 id="features-heading" class="section-title">Built for people who track carefully</h2>
       <ul class="grid">
         {
           features.map((f) => (
@@ -113,17 +113,17 @@ const features = [
 
   {
     latest && (
-      <section class="latest" aria-labelledby="latest-heading">
+      <section class="section section-band" aria-labelledby="latest-heading">
         <div class="container latest-inner">
           <div>
-            <h2 id="latest-heading">What’s new in {latest.version}</h2>
+            <h2 id="latest-heading" class="section-title">What’s new in {latest.version}</h2>
             <ul>
               {latest.notes.slice(0, 4).map((n) => (
                 <li>{n.text}</li>
               ))}
             </ul>
           </div>
-          <a class="button button-primary" href={`${arcula.path}release-notes/`}>
+          <a class="button button-secondary" href={`${arcula.path}release-notes/`}>
             All release notes
           </a>
         </div>
@@ -131,10 +131,10 @@ const features = [
     )
   }
 
-  <section class="closing">
+  <section class="section">
     <div class="container closing-inner">
-      <h2>Your money. Your device. Nobody else’s business.</h2>
-      <PlayButton product={arcula} variant="on-dark" />
+      <h2 class="section-title">Your money. Your device. Nobody else’s business.</h2>
+      <PlayButton product={arcula} />
       <p>
         Questions? <a href="/contact/">Get in touch</a>
       </p>
@@ -143,96 +143,56 @@ const features = [
 </Base>
 
 <style>
-  .hero,
-  .closing {
-    background: var(--brand-gradient);
-    color: #fff;
-  }
   .hero-inner {
     display: grid;
     grid-template-columns: 1.4fr 1fr;
     align-items: center;
     gap: var(--space-9);
-    padding-block: var(--space-10);
-  }
-  .hero h1 {
-    font-size: clamp(2.4rem, 7vw, 3.8rem);
-    margin: 0 0 var(--space-5);
-  }
-  .lede {
-    font-size: 1.2rem;
-    max-width: 34em;
-    opacity: 0.92;
-    margin: 0 0 var(--space-7);
   }
   .cta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-5);
+    margin-top: var(--space-7);
   }
   .platform {
-    opacity: 0.8;
-    font-size: 0.95rem;
+    font-size: 0.875rem;
+    color: var(--ink-muted);
   }
   .hero-mark {
     justify-self: center;
-    filter: drop-shadow(0 24px 48px rgb(0 0 0 / 0.3));
   }
 
-  section h2 {
-    font-size: clamp(1.7rem, 4vw, 2.3rem);
-    margin: 0 0 var(--space-4);
-  }
-  .pillars,
-  .features {
-    padding-block: var(--space-10);
-  }
-  .features {
-    background: var(--color-surface-container-low);
-  }
-  .section-lede {
-    font-size: 1.1rem;
-    color: var(--color-on-surface-variant);
-    max-width: 40em;
-    margin: 0 0 var(--space-8);
-  }
-  .features h2 {
-    margin-bottom: var(--space-8);
-  }
   .grid {
     list-style: none;
-    margin: 0;
+    margin: var(--space-7) 0 0;
     padding: 0;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-    gap: var(--space-5);
+    gap: var(--space-6);
+  }
+  /* Four cards: 2x2 rather than 3 + 1. */
+  .grid-pairs {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
   }
   .card {
-    background: var(--color-surface-container-lowest);
-    border: 1px solid var(--color-outline-variant);
-    border-radius: var(--radius-card);
     padding: var(--space-6);
-  }
-  .card-tinted {
-    background: var(--color-primary-container);
-    border-color: transparent;
-    color: var(--color-on-primary-container);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
   }
   .card h3 {
-    margin: 0 0 var(--space-2);
-    font-size: 1.15rem;
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 28px;
+    letter-spacing: normal;
   }
   .card p {
-    margin: 0;
-  }
-  .card:not(.card-tinted) p {
-    color: var(--color-on-surface-variant);
+    margin: var(--space-1) 0 0;
+    color: var(--ink-muted);
   }
 
-  .latest {
-    padding-block: var(--space-9);
-  }
   .latest-inner {
     display: flex;
     flex-wrap: wrap;
@@ -240,34 +200,26 @@ const features = [
     align-items: center;
     gap: var(--space-6);
   }
-  .latest ul {
-    margin: 0;
+  .latest-inner ul {
+    margin: var(--space-4) 0 0;
     padding-left: 1.2em;
-    color: var(--color-on-surface-variant);
+    color: var(--ink-muted);
   }
 
   .closing-inner {
-    text-align: center;
-    padding-block: var(--space-10);
     display: grid;
     justify-items: center;
     gap: var(--space-5);
+    text-align: center;
   }
-  .closing h2 {
+  .closing-inner p {
     margin: 0;
-  }
-  .closing p {
-    margin: 0;
-    opacity: 0.9;
-  }
-  .closing a {
-    color: #fff;
   }
 
   @media (max-width: 760px) {
     .hero-inner {
       grid-template-columns: 1fr;
-      padding-block: var(--space-9);
+      gap: var(--space-6);
     }
     .hero-mark {
       grid-row: 1;

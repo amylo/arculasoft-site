@@ -1,33 +1,57 @@
 ---
+import symbol from '../assets/arculasoft-symbol-tile.svg';
+import wordmark from '../assets/arculasoft-wordmark-on-dark.svg';
 import { company } from '../lib/site';
 const year = new Date().getFullYear();
 ---
 
 <footer class="footer">
   <div class="container inner">
-    <p>© {year} {company.name}</p>
-    <ul>
-      <li><a href="/#products">Products</a></li>
-      <li><a href="/privacy/">Privacy policy</a></li>
-      <li><a href="/contact/">Contact</a></li>
-    </ul>
+    <div class="brand">
+      <img class="wordmark" src={wordmark.src} alt={company.name} width="208" height="28" />
+      <p>{company.tagline}</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="/#apps">Apps</a></li>
+        <li><a href="/#about">About</a></li>
+      </ul>
+    </nav>
+    <div class="end">
+      <div class="contact">
+        <a href="/contact/">Contact</a>
+        <p>© {year} {company.name}</p>
+      </div>
+      <img src={symbol.src} alt="" width="44" height="44" />
+    </div>
   </div>
 </footer>
 
 <style>
   .footer {
-    border-top: 1px solid var(--color-outline-variant);
-    background: var(--color-surface-container-low);
-    color: var(--color-on-surface-variant);
-    font-size: 0.9rem;
+    padding-block: var(--space-9);
+    border-top: 4px solid var(--brand-red-deep);
+    background: var(--brand-maroon);
+    color: var(--on-maroon-muted);
+    font-size: 0.875rem;
+    line-height: 20px;
   }
   .inner {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: center;
-    gap: var(--space-4);
-    padding-block: var(--space-6);
+    align-items: flex-start;
+    gap: var(--space-7);
+  }
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .wordmark {
+    width: auto;
+    height: 28px;
+    align-self: flex-start;
   }
   p {
     margin: 0;
@@ -35,12 +59,46 @@ const year = new Date().getFullYear();
   ul {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-5);
+    column-gap: var(--space-6);
     list-style: none;
     margin: 0;
     padding: 0;
   }
   a {
-    color: inherit;
+    color: var(--on-maroon);
+  }
+  a:focus-visible {
+    outline-color: var(--on-maroon);
+  }
+  nav a {
+    display: flex;
+    align-items: center;
+    min-height: var(--target-min);
+    text-decoration: none;
+  }
+  nav a:hover {
+    text-decoration: underline;
+  }
+  .end {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+  }
+  .end img {
+    flex: none;
+  }
+  .contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-1);
+  }
+  @media (max-width: 640px) {
+    .footer {
+      padding-block: var(--space-7);
+    }
+    .contact {
+      align-items: flex-start;
+    }
   }
 </style>
