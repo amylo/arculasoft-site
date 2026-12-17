@@ -30,6 +30,28 @@ the generator refuses to write. Prose above the first `##` (this preamble) is ig
 
 ## Unreleased
 
+## 0.14.0 — 2026-12-16
+
+- New: Home shows your month first, with reminders below it.
+- New: The big number on Home is now labelled Net.
+- New: When you filter or search Transactions, the total at the top covers everything that matches and says which dates it covers.
+- New: Duplicate is now a labelled button on a transaction's details.
+- New: "Default account for" is now saved together with your other account changes.
+- New: The accounts you add during setup now show their balances.
+- New: The account form now shows that Account type is required.
+- New: If the app can't tell that you signed in to the same cloud account as before, it asks before backing up.
+- Fixed: Connecting a different cloud account no longer carries over the last account's deleted years.
+- Fixed: Adding or editing a transaction no longer hides a backup problem.
+- Fixed: A restore that worked no longer says it failed.
+- Fixed: Account balances are no longer shown in green, so they don't look like income.
+- Fixed: The amount you type now takes the colour of its type: expense, income or transfer.
+- Fixed: Pressing Back while a transaction is being deleted no longer closes a second screen.
+- Fixed: The add button works again after you open the app from a link.
+- Fixed: Discarding changes in one form no longer discards them in another.
+- Fixed: With a screen reader, the account form is read one field at a time.
+- Fixed: With a screen reader, a button that is working now says it is busy.
+- Fixed: With a screen reader, closing a message in Data sync & backup returns you to the right place.
+
 ## 0.13.0 — 2026-12-09
 
 - New: More screens now use the coloured header, and a transaction's details have a ⋮ menu with Duplicate and Delete.
