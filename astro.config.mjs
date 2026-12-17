@@ -8,5 +8,6 @@ export default defineConfig({
   // Old URLs from when the whole site was the Arcula product site.
   redirects: {
     '/release-notes': '/arcula/release-notes/',
+    '/privacy': '/arcula/privacy/',
   },
 });

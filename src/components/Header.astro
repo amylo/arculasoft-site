@@ -1,57 +1,160 @@
 ---
+import wordmark from '../assets/arculasoft-wordmark-on-dark.svg';
 import { company } from '../lib/site';
 
 const links = [
-  { href: '/#products', label: 'Products' },
+  { href: '/#apps', label: 'Apps' },
+  { href: '/#about', label: 'About' },
   { href: '/contact/', label: 'Contact' },
 ];
+const path = Astro.url.pathname.replace(/\/?$/, '/');
 ---
 
 <header class="header">
   <div class="container inner">
-    <a href="/" class="brand">{company.name}</a>
-    <nav aria-label="Main">
+    <a href="/" class="home" aria-label={`${company.name} home`}>
+      <img src={wordmark.src} alt="" width="208" height="28" />
+    </a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav">
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 20 20"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="square"
+      >
+        <path d="M3 5.5H17M3 10H17M3 14.5H17"></path>
+      </svg>
+    </button>
+    <nav id="main-nav" aria-label="Main">
       <ul>
-        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href} aria-current={l.href === path ? 'page' : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
       </ul>
     </nav>
   </div>
 </header>
 
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.header .menu');
+  const nav = document.getElementById('main-nav');
+
+  if (button && nav) {
+    const setOpen = (open: boolean) => {
+      button.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('open', open);
+    };
+    button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+    nav.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        button.focus();
+      }
+    });
+  }
+</script>
+
 <style>
   .header {
-    border-bottom: 1px solid var(--color-outline-variant);
-    background: var(--color-surface);
+    position: relative;
+    z-index: 1;
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    background: var(--brand-maroon);
+    border-bottom: 4px solid var(--brand-red-deep);
+    font-size: 0.875rem;
+    line-height: 20px;
   }
   .inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-4);
-    min-height: 64px;
-    flex-wrap: wrap;
+    gap: var(--space-6);
   }
-  /* Text wordmark until ArculaSoft has its own logo. */
-  .brand {
-    font-weight: 700;
-    font-size: 1.2rem;
-    letter-spacing: -0.01em;
-    color: var(--color-on-surface);
-    text-decoration: none;
+  .home {
+    display: flex;
+    align-items: center;
+    min-height: var(--target-min);
+  }
+  .home img {
+    width: auto;
+    height: 28px;
+  }
+  .header :focus-visible {
+    outline: 2px solid var(--on-maroon);
+    outline-offset: 2px;
   }
   ul {
     display: flex;
-    gap: var(--space-5);
+    gap: var(--space-1);
     list-style: none;
     margin: 0;
     padding: 0;
   }
   nav a {
-    color: var(--color-on-surface-variant);
+    display: flex;
+    align-items: center;
+    min-height: var(--target-min);
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-md);
+    color: var(--on-maroon);
+    font-weight: 700;
+    letter-spacing: 0.02em;
     text-decoration: none;
-    font-size: 0.95rem;
   }
   nav a:hover {
-    color: var(--color-primary);
+    background: var(--brand-maroon-hover);
+  }
+  nav a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+  .menu {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--target-min);
+    height: var(--target-min);
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--on-maroon-muted);
+    border-radius: var(--radius-md);
+    color: var(--on-maroon);
+    cursor: pointer;
+  }
+
+  @media (max-width: 640px) {
+    .menu {
+      display: flex;
+    }
+    nav {
+      display: none;
+      position: absolute;
+      inset: 100% 0 auto;
+      padding: var(--space-2) var(--space-3) var(--space-4);
+      background: var(--brand-maroon);
+      border-bottom: 4px solid var(--brand-red-deep);
+    }
+    nav.open {
+      display: block;
+    }
+    ul {
+      flex-direction: column;
+    }
   }
 </style>
